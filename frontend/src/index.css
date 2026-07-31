@@ -1,0 +1,293 @@
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --border: #e2e5ea;
+  --text: #1a1d23;
+  --muted: #6b7280;
+  --accent: #3b5bdb;
+  --accent-hover: #2f4bc0;
+  --success: #1a8f4c;
+  --error: #d64545;
+  --pending: #8b8f98;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.app__header h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.app__layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+  margin-top: 20px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .app__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.app__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.job-form label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.job-form textarea {
+  width: 100%;
+  resize: vertical;
+  font-family: monospace;
+  font-size: 13px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fbfbfc;
+}
+
+.job-form__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.job-form__count {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+button:disabled {
+  background: #c3c8d1;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: var(--error);
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background: #b93a3a;
+}
+
+.error-text {
+  color: var(--error);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.job-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.job-list__item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.job-list__item:hover {
+  border-color: var(--accent);
+}
+
+.job-list__item--active {
+  border-color: var(--accent);
+  background: #eef1fd;
+}
+
+.job-list__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.job-list__stats {
+  margin-top: 4px;
+  color: var(--muted);
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+.job-list__stats .ok {
+  color: var(--success);
+}
+
+.job-list__stats .fail {
+  color: var(--error);
+}
+
+.job-list__date {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-badge--pending {
+  background: #eceef1;
+  color: var(--pending);
+}
+
+.status-badge--in_progress {
+  background: #e7edff;
+  color: var(--accent);
+}
+
+.status-badge--completed {
+  background: #e4f6ec;
+  color: var(--success);
+}
+
+.status-badge--cancelled {
+  background: #f1f1f1;
+  color: var(--muted);
+}
+
+.status-badge--failed {
+  background: #fbe7e7;
+  color: var(--error);
+}
+
+.job-details__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.job-details__header h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.job-details__progress {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 12px 0;
+}
+
+.url-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.url-table th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  padding: 6px 8px;
+}
+
+.url-table td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.url-cell {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.error-cell {
+  color: var(--error);
+  max-width: 220px;
+}
+
+.url-status {
+  font-weight: 600;
+}
+
+.url-status--success {
+  color: var(--success);
+}
+
+.url-status--error {
+  color: var(--error);
+}
+
+.url-status--pending,
+.url-status--cancelled {
+  color: var(--pending);
+}
+
+.url-status--in_progress {
+  color: var(--accent);
+}

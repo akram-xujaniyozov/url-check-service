@@ -1,14 +1,13 @@
-import { FormEvent, useState } from 'react';
-import { useJobsStore } from '../store/useJobsStore';
+import { FormEvent, useState } from "react";
+import { useJobsStore } from "@//store/useJobsStore";
 
 export function JobForm() {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const submitJob = useJobsStore((s) => s.submitJob);
-  const error = useJobsStore((s) => s.error);
+  const { submitJob, error } = useJobsStore((s) => s);
 
   const urls = text
-    .split('\n')
+    .split("\n")
     .map((line) => line.trim())
     .filter(Boolean);
 
@@ -19,7 +18,7 @@ export function JobForm() {
     setSubmitting(true);
     try {
       await submitJob(urls);
-      setText('');
+      setText("");
     } finally {
       setSubmitting(false);
     }
@@ -31,14 +30,14 @@ export function JobForm() {
       <textarea
         id="urls"
         rows={6}
-        placeholder={'https://example.com\nhttps://another-site.com'}
+        placeholder={"https://example.com\nhttps://another-site.com"}
         value={text}
         onChange={(e) => setText(e.target.value)}
       />
       <div className="job-form__footer">
         <span className="job-form__count">{urls.length} URL(s)</span>
         <button type="submit" disabled={urls.length === 0 || submitting}>
-          {submitting ? 'Starting…' : 'Run check'}
+          {submitting ? "Starting…" : "Run check"}
         </button>
       </div>
       {error && <p className="error-text">{error}</p>}

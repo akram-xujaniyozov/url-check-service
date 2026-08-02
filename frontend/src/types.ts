@@ -1,6 +1,16 @@
-export type UrlStatus = 'pending' | 'in_progress' | 'success' | 'error' | 'cancelled';
+export type UrlStatus =
+  | "pending"
+  | "in_progress"
+  | "success"
+  | "error"
+  | "cancelled";
 
-export type JobStatus = 'pending' | 'in_progress' | 'completed' | 'cancelled' | 'failed';
+export type JobStatus =
+  | "pending"
+  | "in_progress"
+  | "completed"
+  | "cancelled"
+  | "failed";
 
 export interface UrlResult {
   url: string;
@@ -28,5 +38,3 @@ export interface JobDetails {
   cancelled: boolean;
   urls: UrlResult[];
 }
-
-export const TERMINAL_STATUSES: JobStatus[] = ['completed', 'cancelled', 'failed'];

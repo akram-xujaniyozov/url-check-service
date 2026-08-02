@@ -1,27 +1,22 @@
-import { Request, Response } from 'express';
-import * as jobService from '../services/job.service';
-
-function isValidUrl(value: unknown): value is string {
-  if (typeof value !== 'string') return false;
-  try {
-    new URL(value);
-    return true;
-  } catch {
-    return false;
-  }
-}
+import { Request, Response } from "express";
+import * as jobService from "../services/job.service";
+import { isValidUrl } from "../utils";
 
 export function createJob(req: Request, res: Response): void {
   const { urls } = req.body ?? {};
 
   if (!Array.isArray(urls) || urls.length === 0) {
-    res.status(400).json({ error: '"urls" must be a non-empty array of strings' });
+    res
+      .status(400)
+      .json({ error: '"urls" must be a non-empty array of strings' });
     return;
   }
 
   const invalidUrls = urls.filter((url) => !isValidUrl(url));
   if (invalidUrls.length > 0) {
-    res.status(400).json({ error: 'One or more URLs are invalid', invalidUrls });
+    res
+      .status(400)
+      .json({ error: "One or more URLs are invalid", invalidUrls });
     return;
   }
 
@@ -29,29 +24,29 @@ export function createJob(req: Request, res: Response): void {
   res.status(201).json({ jobId: job.id });
 }
 
-export function listJobs(_req: Request, res: Response): void {
+export function getAllJobs(_req: Request, res: Response): void {
   const jobs = jobService.getAllJobsSummary();
-  res.json(jobs);
+  res.status(200).json(jobs);
 }
 
 export function getJob(req: Request, res: Response): void {
   const job = jobService.getJobById(req.params.id);
 
   if (!job) {
-    res.status(404).json({ error: 'Job not found' });
+    res.status(404).json({ error: "Job not found" });
     return;
   }
 
-  res.json(job);
+  res.status(200).json(job);
 }
 
 export function cancelJob(req: Request, res: Response): void {
   const job = jobService.cancelJob(req.params.id);
 
   if (!job) {
-    res.status(404).json({ error: 'Job not found' });
+    res.status(404).json({ error: "Job not found" });
     return;
   }
 
-  res.json(job);
+  res.status(204).json(job);
 }

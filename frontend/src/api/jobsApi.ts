@@ -1,26 +1,24 @@
-import axios from 'axios';
-import { JobDetails, JobSummary } from '../types';
+import axios from "axios";
+import { JobDetails, JobSummary } from "@//types";
 
-// Relative base URL: proxied to the backend by Vite in dev,
-// and by nginx in the Docker/production build.
-const client = axios.create({ baseURL: '/api' });
+const Api = axios.create({ baseURL: "/api" });
 
 export async function createJob(urls: string[]): Promise<{ jobId: string }> {
-  const { data } = await client.post<{ jobId: string }>('/jobs', { urls });
+  const { data } = await Api.post<{ jobId: string }>("/jobs", { urls });
   return data;
 }
 
-export async function fetchJobs(): Promise<JobSummary[]> {
-  const { data } = await client.get<JobSummary[]>('/jobs');
+export async function getJobs(): Promise<JobSummary[]> {
+  const { data } = await Api.get<JobSummary[]>("/jobs");
   return data;
 }
 
-export async function fetchJobDetails(jobId: string): Promise<JobDetails> {
-  const { data } = await client.get<JobDetails>(`/jobs/${jobId}`);
+export async function getJobDetails(jobId: string): Promise<JobDetails> {
+  const { data } = await Api.get<JobDetails>(`/jobs/${jobId}`);
   return data;
 }
 
 export async function cancelJob(jobId: string): Promise<JobDetails> {
-  const { data } = await client.delete<JobDetails>(`/jobs/${jobId}`);
+  const { data } = await Api.delete<JobDetails>(`/jobs/${jobId}`);
   return data;
 }

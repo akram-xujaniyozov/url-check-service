@@ -1,8 +1,6 @@
-import { createApp } from './app';
+import app from "./src/app";
 
 const PORT = process.env.PORT ? Number(process.env.PORT) : 4000;
-
-const app = createApp();
 
 app.listen(PORT, () => {
   console.log(`URL check service listening on port ${PORT}`);

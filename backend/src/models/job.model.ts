@@ -1,9 +1,5 @@
-import { Job } from '../types';
+import { Job } from "../types";
 
-/**
- * In-memory data store for jobs.
- * A simple Map is enough per the task requirements (no DB needed).
- */
 class JobStore {
   private jobs = new Map<string, Job>();
 
@@ -13,9 +9,9 @@ class JobStore {
   }
 
   findAll(): Job[] {
-    // Most recent first
     return Array.from(this.jobs.values()).sort(
-      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
     );
   }
 
@@ -24,5 +20,4 @@ class JobStore {
   }
 }
 
-// Singleton store shared across the app
 export const jobStore = new JobStore();

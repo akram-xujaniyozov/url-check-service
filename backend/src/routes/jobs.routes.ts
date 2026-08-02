@@ -1,11 +1,13 @@
-import { Router } from 'express';
-import * as jobsController from '../controllers/jobs.controller';
+import { Router } from "express";
+import * as jobsController from "../controllers/jobs.controller";
 
 const router = Router();
 
-router.post('/', jobsController.createJob);
-router.get('/', jobsController.listJobs);
-router.get('/:id', jobsController.getJob);
-router.delete('/:id', jobsController.cancelJob);
+router.route("/").post(jobsController.createJob).get(jobsController.getAllJobs);
+
+router
+  .route("/:id")
+  .get(jobsController.getJob)
+  .delete(jobsController.cancelJob);
 
 export default router;

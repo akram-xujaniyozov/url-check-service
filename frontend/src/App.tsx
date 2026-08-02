@@ -1,6 +1,6 @@
-import { JobForm } from './components/JobForm';
-import { JobList } from './components/JobList';
-import { JobDetails } from './components/JobDetails';
+import { JobForm } from "./components/JobForm";
+import { JobList } from "./components/JobList";
+import { JobDetails } from "./components/JobDetails";
 
 export default function App() {
   return (

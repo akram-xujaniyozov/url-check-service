@@ -1,26 +1,14 @@
-import { useEffect } from 'react';
-import { useJobsStore } from '../store/useJobsStore';
-import { JobStatus } from '../types';
-
-const STATUS_LABELS: Record<JobStatus, string> = {
-  pending: 'Pending',
-  in_progress: 'In progress',
-  completed: 'Completed',
-  cancelled: 'Cancelled',
-  failed: 'Failed',
-};
+import { useEffect } from "react";
+import { useJobsStore } from "@//store/useJobsStore";
+import { STATUS_LABELS } from "@//constants";
 
 export function JobList() {
-  const jobs = useJobsStore((s) => s.jobs);
-  const jobsLoading = useJobsStore((s) => s.jobsLoading);
-  const activeJobId = useJobsStore((s) => s.activeJobId);
-  const loadJobs = useJobsStore((s) => s.loadJobs);
-  const selectJob = useJobsStore((s) => s.selectJob);
+  const { jobs, jobsLoading, activeJobId, loadJobs, selectJob } = useJobsStore(
+    (s) => s,
+  );
 
   useEffect(() => {
     void loadJobs();
-    // Refresh the list periodically so jobs running in the background
-    // (not currently selected) still show up-to-date status.
     const interval = setInterval(() => void loadJobs(), 4000);
     return () => clearInterval(interval);
   }, [loadJobs]);
@@ -38,7 +26,7 @@ export function JobList() {
       {jobs.map((job) => (
         <li
           key={job.id}
-          className={`job-list__item ${job.id === activeJobId ? 'job-list__item--active' : ''}`}
+          className={`job-list__item ${job.id === activeJobId ? "job-list__item--active" : ""}`}
           onClick={() => selectJob(job.id)}
         >
           <div className="job-list__row">
